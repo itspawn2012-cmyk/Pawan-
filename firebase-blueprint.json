@@ -1,0 +1,206 @@
+{
+  "entities": {
+    "StudentProfile": {
+      "title": "StudentProfile",
+      "description": "Student profile, class selection, goals, study streak, and curriculum progress.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID matching document ID." },
+        "displayName": { "type": "string", "description": "Student display name." },
+        "classLevel": { "type": "integer", "description": "9 or 10." },
+        "dailyGoalMinutes": { "type": "integer", "description": "Daily study target in minutes." },
+        "totalStudyMinutes": { "type": "integer", "description": "Cumulative study minutes." },
+        "streakDays": { "type": "integer", "description": "Consecutive study days." },
+        "lastStudyDate": { "type": "string", "description": "ISO date YYYY-MM-DD of last active study." },
+        "preferredLanguage": { "type": "string", "enum": ["English", "Hindi", "Hinglish"] },
+        "completedChapterIds": { "type": "array", "description": "Completed NCERT chapter IDs." },
+        "weakTopics": { "type": "array", "description": "Detected weak topics for revision." },
+        "strongTopics": { "type": "array", "description": "Mastered topics." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update." }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "classLevel",
+        "dailyGoalMinutes",
+        "totalStudyMinutes",
+        "streakDays",
+        "lastStudyDate",
+        "preferredLanguage",
+        "completedChapterIds",
+        "weakTopics",
+        "strongTopics",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "StudyNote": {
+      "title": "StudyNote",
+      "description": "Saved notes, AI summaries, and chapter bookmarks.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "chapterId": { "type": "string" },
+        "subject": { "type": "string" },
+        "title": { "type": "string" },
+        "content": { "type": "string" },
+        "noteType": { "type": "string", "enum": ["NOTE", "BOOKMARK", "AI_SUMMARY"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "chapterId", "subject", "title", "content", "noteType", "createdAt", "updatedAt"]
+    },
+    "TestAttempt": {
+      "title": "TestAttempt",
+      "description": "Completed AI mock test attempt with marks, percentage, weak topics, and revision advice.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "testTitle": { "type": "string" },
+        "category": { "type": "string" },
+        "classLevel": { "type": "integer" },
+        "subject": { "type": "string" },
+        "chapterId": { "type": "string" },
+        "totalMarks": { "type": "integer" },
+        "obtainedMarks": { "type": "integer" },
+        "percentage": { "type": "number" },
+        "correctCount": { "type": "integer" },
+        "incorrectCount": { "type": "integer" },
+        "weakTopics": { "type": "array" },
+        "suggestedChapters": { "type": "array" },
+        "summaryText": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId",
+        "testTitle",
+        "category",
+        "classLevel",
+        "subject",
+        "chapterId",
+        "totalMarks",
+        "obtainedMarks",
+        "percentage",
+        "correctCount",
+        "incorrectCount",
+        "weakTopics",
+        "suggestedChapters",
+        "summaryText",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "StudyPlanItem": {
+      "title": "StudyPlanItem",
+      "description": "Daily study schedule and revision task.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "subject": { "type": "string" },
+        "chapterId": { "type": "string" },
+        "scheduledDate": { "type": "string" },
+        "scheduledTime": { "type": "string" },
+        "durationMinutes": { "type": "integer" },
+        "taskType": { "type": "string", "enum": ["STUDY", "REVISION", "TEST", "PRACTICE"] },
+        "completed": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId",
+        "title",
+        "subject",
+        "chapterId",
+        "scheduledDate",
+        "scheduledTime",
+        "durationMinutes",
+        "taskType",
+        "completed",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "DoubtEntry": {
+      "title": "DoubtEntry",
+      "description": "AI Doubt Solver history record.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "questionText": { "type": "string" },
+        "subject": { "type": "string" },
+        "classLevel": { "type": "integer" },
+        "solutionText": { "type": "string" },
+        "hasImage": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "questionText", "subject", "classLevel", "solutionText", "hasImage", "createdAt", "updatedAt"]
+    },
+    "AdminSyllabusChapter": {
+      "title": "AdminSyllabusChapter",
+      "description": "Admin-managed NCERT curriculum chapter update.",
+      "type": "object",
+      "properties": {
+        "classLevel": { "type": "integer" },
+        "subject": { "type": "string" },
+        "subDiscipline": { "type": "string" },
+        "chapterNumber": { "type": "integer" },
+        "title": { "type": "string" },
+        "introduction": { "type": "string" },
+        "topicsSummary": { "type": "string" },
+        "importantFormulas": { "type": "array" },
+        "importantDefinitions": { "type": "array" },
+        "revisionNotes": { "type": "string" },
+        "latestNcert": { "type": "boolean" },
+        "updatedByUid": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "classLevel",
+        "subject",
+        "subDiscipline",
+        "chapterNumber",
+        "title",
+        "introduction",
+        "topicsSummary",
+        "importantFormulas",
+        "importantDefinitions",
+        "revisionNotes",
+        "latestNcert",
+        "updatedByUid",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/StudentProfile" },
+      "description": "Student profile and curriculum progress."
+    },
+    "/users/{userId}/notes/{noteId}": {
+      "schema": { "$ref": "#/entities/StudyNote" },
+      "description": "Student saved notes, summaries, and bookmarks."
+    },
+    "/users/{userId}/test_attempts/{attemptId}": {
+      "schema": { "$ref": "#/entities/TestAttempt" },
+      "description": "Student AI mock test history and analytics."
+    },
+    "/users/{userId}/study_plans/{planId}": {
+      "schema": { "$ref": "#/entities/StudyPlanItem" },
+      "description": "Student daily study schedule items."
+    },
+    "/users/{userId}/doubts/{doubtId}": {
+      "schema": { "$ref": "#/entities/DoubtEntry" },
+      "description": "Student doubt solver Q&A history."
+    },
+    "/syllabus_chapters/{chapterId}": {
+      "schema": { "$ref": "#/entities/AdminSyllabusChapter" },
+      "description": "Admin-managed NCERT syllabus chapters."
+    }
+  }
+}
